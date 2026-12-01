@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Planner & Countdown Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <header class="top-bar">
+      <div>
+        <h1>Smart Study Planner</h1>
+        <p class="subtitle">Track courses, deadlines, and exam countdowns</p>
+      </div>
+      <div class="today-badge" id="today-date">Loading date...</div>
+    </header>
+
+    <!-- Summary Stats & Progress -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong class="stat-value" id="total-count">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong class="stat-value" id="completed-count">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Nearest Deadline</span>
+        <strong class="stat-value" id="nearest-countdown">--</strong>
+      </div>
+      <div class="stat-card progress-card">
+        <div class="progress-header">
+          <span class="stat-label">Overall Progress</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Layout: Form on Left, Task List on Right -->
+    <div class="main-grid">
+      <section class="panel form-panel">
+        <h2>Add Study Task / Exam</h2>
+        <form id="task-form">
+          <label for="course-input">Course / Subject</label>
+          <input
+            type="text"
+            id="course-input"
+            placeholder="e.g. Programming Fundamentals"
+            required
+          />
+
+          <label for="title-input">Task or Exam Title</label>
+          <input
+            type="text"
+            id="title-input"
+            placeholder="e.g. Midterm Exam or Lab Assignment"
+            required
+          />
+
+          <label for="type-input">Category</label>
+          <select id="type-input">
+            <option value="Exam">Exam</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Study">Study Session</option>
+          </select>
+
+          <label for="date-input">Target Date</label>
+          <input type="date" id="date-input" required />
+
+          <button type="submit" class="primary-btn">+ Add to Planner</button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Upcoming Schedule</h2>
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list">
+          <!-- Tasks are rendered dynamically by script.js -->
+        </ul>
+        <p class="empty-msg" id="empty-msg">No tasks match this filter yet. Add one on the left!</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
